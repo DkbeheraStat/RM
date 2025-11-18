@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Research Methodology Quiz – Login + MCQ Exam (Professional Edition)</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4ff;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background: #003366;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        border-bottom: 4px solid #001f40;
+    }
+    #login-box, #quiz-container, #result-box, #teacher-box {
+        max-width: 900px;
+        background: white;
+        margin: 40px auto;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    #quiz-container, #result-box, #teacher-box { display: none; }
+    .input-box {
+        width: 100%;
+        padding: 12px;
+        font-size: 18px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    .nav-btn {
+        padding: 12px 25px;
+        background: #003366;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    .nav-btn:hover { background: #0055aa; }
+    .question-box { display: none; }
+    .active { display: block; }
+    .question-title {
+        font-size: 20px;
+        margin-bottom: 10px;
+        font-weight: bold;
+        color: #003366;
+    }
+    .option {
+        background: #eef3ff;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+        border: 1px solid #c4d4ff;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    .option:hover { background: #dbe7ff; }
+    .correct { color: green; font-weight:bold; }
+    .wrong { color: red; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<header>Research Methodology – Professional MCQ Exam System</header>
+
+<!-- ====================== -->
+<!-- STUDENT LOGIN PANEL -->
+<!-- ====================== -->
+<div id="login-box">
+    <h2 style="color:#003366;">Student Login</h2>
+    <p>Please enter your details to start the examination.</p>
+
+    <input type="text" id="studentName" class="input-box" placeholder="Enter Student Name">
+    <input type="text" id="rollNumber" class="input-box" placeholder="Enter Roll Number">
+
+    <button class="nav-btn" onclick="startQuiz()">Start Quiz</button>
+</div>
+
+<!-- QUIZ CONTAINER -->
+<div id="quiz-container"></div>
+
+<div style="text-align:center; margin-bottom:50px;">
+    <button class="nav-btn" id="submitBtn" onclick="submitQuiz()" style="display:none;">Submit Quiz</button>
+</div>
+
+<!-- RESULT BOX -->
+<div id="result-box"></div>
+
+<!-- TEACHER ANALYTICS -->
+<div id="teacher-box"></div>
+
+
+<script>
+// GLOBAL VARIABLES
+let studentName = "";
+let rollNumber = "";
+
+// START QUIZ AFTER LOGIN
+function startQuiz() {
+    studentName = document.getElementById("studentName").value.trim();
+    rollNumber = document.getElementById("rollNumber").value.trim();
+
+    if (studentName === "" || rollNumber === "") {
+        alert("Please enter BOTH Name and Roll Number to proceed.");
+        return;
+    }
+
+    document.getElementById("login-box").style.display = "none";
+    document.getElementById("quiz-container").style.display = "block";
+    document.getElementById("submitBtn").style.display = "inline-block";
+}
+
+// QUESTION BANK WILL LOAD IN PART 2
+const questions = [];
+/* ===========================
+   INSERT ALL 100 QUESTIONS
+=========================== */
+
+questions.push(
+    { q: "Research is best described as:", options:["A systematic investigation","A random activity","A personal belief","A casual exploration"], answer:0 },
+    { q: "The main purpose of research is to:", options:["Discover new knowledge","Increase confusion","Promote personal opinions","Ignore evidence"], answer:0 },
+    { q: "The first step in the research process is:", options:["Identifying the research problem","Data collection","Data analysis","Report writing"], answer:0 },
+    { q: "A good research problem must be:", options:["Clear and specific","Very broad","Highly emotional","Based on assumptions only"], answer:0 },
+    { q: "A hypothesis is:", options:["A testable statement","A final conclusion","A personal belief","A literature review"], answer:0 },
+    { q: "The review of literature helps in:", options:["Understanding existing studies","Avoiding sources","Promoting plagiarism","Reducing quality"], answer:0 },
+    { q: "Primary data are collected:", options:["Directly by the researcher","From newspapers","From previous reports","From the internet only"], answer:0 },
+    { q: "Secondary data are:", options:["Previously collected information","Data from field visits","Data from experiments","Interviews"], answer:0 },
+    { q: "Sampling is needed because:", options:["Population is large","Always required","Avoids accuracy","Produces errors"], answer:0 },
+    { q: "Simple random sampling ensures:", options:["Equal chance to all units","Selection by convenience","Selection by teacher","Selection by mistake"], answer:0 },
+    { q: "A questionnaire is used for:", options:["Collecting data","Drawing diagrams","Coding results","Typing"], answer:0 },
+    { q: "Data processing mainly includes:", options:["Editing and coding","Cooking","Painting","Deleting responses"], answer:0 },
+    { q: "A computer is mainly used for:", options:["Data storage & analysis","Decoration","Cooking","Chatting"], answer:0 },
+    { q: "SPSS, R, Python are used for:", options:["Statistical analysis","Dancing","Driving","Farming"], answer:0 },
+    { q: "An internet browser is used to:", options:["Access websites","Cut trees","Edit photos","Mix chemicals"], answer:0 },
+    { q: "Internet security protects:", options:["Data & systems","Food","Water","Furniture"], answer:0 },
+    { q: "A search engine helps to:", options:["Find online info","Wash clothes","Cook food","Print books"], answer:0 },
+    { q: "Computer networking allows:", options:["Sharing data","Destroying data","Blocking users","Heating devices"], answer:0 },
+    { q: "A research paper mainly contains:", options:["Original findings","Songs","Stories","Poems"], answer:0 },
+    { q: "A thesis must include:", options:["Structured chapters","Random notes","Unrelated topics","Only graphs"], answer:0 },
+    { q: "Referencing is done to:", options:["Acknowledge sources","Increase marks","Hide plagiarism","Confuse readers"], answer:0 },
+    { q: "Plagiarism refers to:", options:["Using others’ work without credit","Citing sources","Original writing","Ethical practice"], answer:0 },
+    { q: "Impact factor indicates:", options:["Journal Importance","Page size","Cover photo","Colour style"], answer:0 },
+    { q: "Index in research book:", options:["List of topics with pages","Author salary","Exam marks","Food prices"], answer:0 },
+    { q: "Literature review helps to:", options:["Identify research gaps","Copy text","Avoid reading","Increase plagiarism"], answer:0 },
+    { q: "Research proposal includes:", options:["Problem, objectives, methodology","Poetry","Photos","Advertisements"], answer:0 },
+    { q: "Google Scholar is:", options:["Academic search engine","Gaming site","Shopping site","Chat app"], answer:0 },
+    { q: "Scopus is used for:", options:["Indexing research","Playing games","Editing videos","Music"], answer:0 },
+    { q: "Ethical research requires:", options:["Honesty & transparency","Faking data","Lying","Cheating"], answer:0 },
+    { q: "Plagiarism prevented by:", options:["Proper citation","Copying","Deleting sources","Changing words"], answer:0 },
+    { q: "Basic research aims at:", options:["Theoretical knowledge","Cooking","Shopping","Travel"], answer:0 },
+    { q: "Applied research aims to:", options:["Solve real problems","Write novels","Dance","Sing"], answer:0 },
+    { q: "Exploratory research used when:", options:["Problem unclear","Data ready","Everything known","No interest"], answer:0 },
+    { q: "Descriptive research aims to:", options:["Describe characteristics","Predict future","Perform surgery","Build objects"], answer:0 },
+    { q: "Experimental research for:", options:["Cause-effect","Poetry","History","Geography"], answer:0 },
+    { q: "Objectives must be:", options:["Clear & feasible","Confusing","Hidden","Irrational"], answer:0 },
+    { q: "NOT research problem source:", options:["Book colour","Experience","Literature","Experts"], answer:0 },
+    { q: "Manipulated variable:", options:["Independent","Dependent","Extraneous","Constant"], answer:0 },
+    { q: "Measured outcome:", options:["Dependent","Independent","Constant","Noise"], answer:0 },
+    { q: "Pilot study used to:", options:["Pre-test tools","Publish","Reject research","Decorate"], answer:0 },
+    { q: "Face-to-face primary data:", options:["Personal interview","Email","SMS","WhatsApp"], answer:0 },
+    { q: "Natural behaviour best via:", options:["Observation","Mail survey","Telephone","Google form"], answer:0 },
+    { q: "Stratified sampling:", options:["Divide into groups","Random mixing","Cooking","No division"], answer:0 },
+    { q: "Cluster sampling ideal when:", options:["List unavailable","Small population","Large city","Only one person"], answer:0 },
+    { q: "Convenience sampling:", options:["Non-probability","Probability","Systematic","Stratified"], answer:0 },
+    { q: "Systematic sampling:", options:["Every kth unit","Every unit","Every first","Every random"], answer:0 },
+    { q: "Small samples suffer:", options:["Low reliability","High accuracy","Huge validity","Perfect results"], answer:0 },
+    { q: "Closed-ended question:", options:["Fixed options","Long answers","Drawings","Essays"], answer:0 },
+    { q: "Self-administered questionnaire:", options:["Low cost","100% response","No thinking","Zero effort"], answer:0 },
+    { q: "Telephonic interviews best when:", options:["Geographically dispersed","Need photos","Need visuals","Respondent deaf"], answer:0 },
+    { q: "Editing corrects:", options:["Errors","Marks","Weather","Fees"], answer:0 },
+    { q: "Coding means:", options:["Assign numbers","Write code","Chat","Dance"], answer:0 },
+    { q: "Classification helps:", options:["Group meaningfully","Destroy data","Add confusion","Reduce accuracy"], answer:0 },
+    { q: "Tabulation means:", options:["Tables","Selfies","Songs","Photos"], answer:0 },
+    { q: "Frequency table shows:", options:["Counts","Weather","Names","Photos"], answer:0 },
+    { q: "Histogram used for:", options:["Continuous data","Names","Music","Poems"], answer:0 },
+    { q: "Statistics software:", options:["Analyse data","Cook food","Drive cars","Swim"], answer:0 },
+    { q: "NOT statistical software:", options:["PowerPoint","SPSS","R","Stata"], answer:0 },
+    { q: "Excel used for:", options:["Data analysis","TV","Shopping","Music"], answer:0 },
+    { q: "LAN stands for:", options:["Local Area Network","Large Area Noise","Laser Auto Node","Long Arm Network"], answer:0 },
+    { q: "Firewall protects:", options:["Network","Clothes","Food","Trees"], answer:0 },
+    { q: "Phishing steals:", options:["Sensitive info","Food","Furniture","Photos"], answer:0 },
+    { q: "Strong password:", options:["Long & complex","1234","Name","Birthday"], answer:0 },
+    { q: "Version control tracks:", options:["File changes","Food","Pets","Rooms"], answer:0 },
+    { q: "Introduction includes:", options:["Background","Conclusion","Reference","Appendix"], answer:0 },
+    { q: "Methodology includes:", options:["Design","Fee","Marks","Age"], answer:0 },
+    { q: "Results include:", options:["Findings","Cooking","Stories","Poems"], answer:0 },
+    { q: "Discussion includes:", options:["Interpretation","Cooking","Singing","Drawing"], answer:0 },
+    { q: "'Et al.' means:", options:["And others","And sons","Original","New"], answer:0 },
+    { q: "In-text citation:", options:["(Kumar, 2020)","{1}","<ref>","[abc]"], answer:0 },
+    { q: "Bibliography contains:", options:["Uncited works","Only cited","No books","Photos"], answer:0 },
+    { q: "Serious plagiarism:", options:["Copy without credit","Paraphrase","Quote cited","Public domain"], answer:0 },
+    { q: "Self-plagiarism:", options:["Reuse own work","Reuse others","Reuse books","Reuse songs"], answer:0 },
+    { q: "Turnitin checks:", options:["Similarity","Grammar","Images","Price"], answer:0 },
+    { q: "Ethics approval for:", options:["Human/animal research","Typing","Drawing","Chatting"], answer:0 },
+    { q: "Informed consent:", options:["Purpose & risks","Hobbies","Salary","Address"], answer:0 },
+    { q: "Confidentiality:", options:["Protect identity","Share info","Publish details","Print names"], answer:0 },
+    { q: "Anonymity:", options:["Untraceable identity","Known identity","Shared name","Printed ID"], answer:0 },
+    { q: "Good title:", options:["Clear & specific","Long","Emotional","Confusing"], answer:0 },
+    { q: "Keywords:", options:["Concepts","Marks","Fees","Names"], answer:0 },
+    { q: "Open access journal:", options:["Free access","Paid only","Secret","Locked"], answer:0 },
+    { q: "Double-blind review:", options:["Both anonymous","Reviewer known","Author known","None"], answer:0 },
+    { q: "Conference posters:", options:["Visual research","Food","Marks","Games"], answer:0 },
+    { q: "Pie chart:", options:["Proportions","Distances","Height","Width"], answer:0 },
+    { q: "Case study:", options:["Single case","All cases","No case","Every case"], answer:0 },
+    { q: "Action research:", options:["Solve problems","Solve puzzles","Cook food","Paint"], answer:0 },
+    { q: "Triangulation:", options:["Multiple methods","Triangles","Three books","Three marks"], answer:0 },
+    { q: "Reliability:", options:["Consistency","Length","Time","Size"], answer:0 },
+    { q: "Validity:", options:["Accuracy","Height","Weight","Price"], answer:0 },
+    { q: "Cronbach alpha:", options:["Internal consistency","Weight","Size","Mean"], answer:0 },
+    { q: "Pilot testing:", options:["Find issues","Find fees","Find marks","Find height"], answer:0 },
+    { q: "Likert scale:", options:["Attitudes","Weight","Size","Age"], answer:0 },
+    { q: "Snowball sampling:", options:["Hidden groups","Large groups","Small groups","Teachers"], answer:0 },
+    { q: "Null hypothesis:", options:["H0","H1","Ha","H2"], answer:0 },
+    { q: "Alternative hypothesis:", options:["Research claim","Old claim","Wrong","None"], answer:0 },
+    { q: "Type I error:", options:["Reject true H0","Accept false H0","Accept true","Reject false"], answer:0 },
+    { q: "p-value <0.05:", options:["Significant","Wrong","Fake","Invalid"], answer:0 },
+    { q: "Confidence interval:", options:["Range","Point","Mode","Table"], answer:0 },
+    { q: "Metadata:", options:["Data about data","Main data","Wrong data","Fake data"], answer:0 },
+    { q: "ORCID:", options:["Researcher ID","Password","Country code","Website"], answer:0 }
+);
+
+
+
+// =======================================
+// GENERATE QUIZ UI
+// =======================================
+
+let quizContainer = document.getElementById("quiz-container");
+
+questions.forEach((item, index) => {
+    let div = document.createElement("div");
+    div.className = "question-box";
+    if (index === 0) div.classList.add("active");
+
+    div.innerHTML = `
+        <div class="question-title">Q${index+1}. ${item.q}</div>
+        ${item.options.map((opt, i) => `
+            <div class="option">
+                <label>
+                    <input type="radio" name="q${index}" value="${i}">
+                    ${opt}
+                </label>
+            </div>
+        `).join("")}
+        <div style="margin-top:20px;">
+            ${index > 0 ? `<button class="nav-btn" onclick="showQuestion(${index-1})">◀ Previous</button>` : ""}
+            ${index < questions.length-1 ? `<button class="nav-btn" onclick="showQuestion(${index+1})">Next ▶</button>` : ""}
+        </div>
+    `;
+
+    quizContainer.appendChild(div);
+});
+
+function showQuestion(i) {
+    document.querySelectorAll(".question-box").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".question-box")[i].classList.add("active");
+}
+
+
+
+// =======================================
+// SUBMIT QUIZ & SHOW RESULTS
+// =======================================
+
+function submitQuiz() {
+    let score = 0;
+    let wrongList = [];
+
+    questions.forEach((q, index) => {
+        let selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected) {
+            if (parseInt(selected.value) === q.answer) score++;
+            else wrongList.push({no:index+1, correct:q.options[q.answer]});
+        } else {
+            wrongList.push({no:index+1, correct:q.options[q.answer]});
+        }
+    });
+
+    let total = questions.length;
+    let percent = ((score / total) * 100).toFixed(2);
+
+    let resultBox = document.getElementById("result-box");
+    resultBox.style.display = "block";
+
+    resultBox.innerHTML = `
+        <h2 style="color:#003366;">Student Result Summary</h2>
+        <p><strong>Name:</strong> ${studentName}</p>
+        <p><strong>Roll Number:</strong> ${rollNumber}</p>
+        <p><strong>Score:</strong> ${score} / ${total}</p>
+        <p><strong>Percentage:</strong> ${percent}%</p>
+        <p><strong>Incorrect / Unanswered:</strong> ${wrongList.length}</p>
+        <hr>
+        <h3 style="color:#003366;">Incorrect / Unanswered Questions:</h3>
+        ${wrongList.map(w => `
+            <p class="wrong">Q${w.no} → Correct Answer: <span class="correct">${w.correct}</span></p>
+        `).join("")}
+        <hr>
+        <button class="nav-btn" onclick="showTeacher()">Show Teacher Analytics</button>
+    `;
+}
+
+
+
+// =======================================
+// TEACHER ANALYTICS PANEL
+// =======================================
+
+function showTeacher() {
+    let teacherBox = document.getElementById("teacher-box");
+    teacherBox.style.display = "block";
+
+    teacherBox.innerHTML = `
+        <h2 style="color:#003366;">Teacher Analytics Dashboard</h2>
+        <p>This panel helps evaluate student performance professionally.</p>
+        <ul>
+            <li><strong>Student Name:</strong> ${studentName}</li>
+            <li><strong>Roll Number:</strong> ${rollNumber}</li>
+            <li><strong>Auto Score:</strong> Calculated above</li>
+            <li><strong>Percentage:</strong> Provided in result</li>
+            <li><strong>Wrong Answers:</strong> Listed in detail</li>
+            <li><strong>Print:</strong> Use 'Print → Save as PDF' for documentation</li>
+        </ul>
+        <hr>
+        <p style="font-size:14px; color:#555;">
+            © Professional Academic Edition — Research Methodology Quiz System
+        </p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
+
